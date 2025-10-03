@@ -1,0 +1,25 @@
+const express = require('express')
+let app = express()
+let cors = require('cors')
+let path = require('path')
+const dotenv = require('dotenv').config()
+let port = process.env.PORT || 3000
+let connectDB = require('./config/connectionDB')
+connectDB()
+app.use(express.json())
+app.use(cors())
+let user = require('./router/user')
+let doctor = require('./router/doctor')
+let appoinment = require('./router/Appoinment')
+let department = require('./router/department')
+app.use('/user', user)
+app.use('/doctor', doctor)
+app.use('/appoinment', appoinment)
+app.use('/department', department)
+app.use('/public', express.static('public'))// allow browser to show all data in public folder
+app.use('/uploads/doctors', express.static(path.join(__dirname, 'public/doctor')))
+app.use('/uploads/department', express.static(path.join(__dirname, 'public/department')))
+
+app.listen(port, ()=>{
+    console.log(`server is working on port ${port}`)
+})
